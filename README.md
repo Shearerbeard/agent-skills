@@ -31,9 +31,12 @@ Model-invoked skills for Claude Code, OpenCode, Codex, Pi, and Kimi Code. Regist
 | `process-feedback` | workflow | upstream toolkit friction | Record a process finding locally and file it as a GitHub issue on the upstream repo |
 | `prose-corpus` | workflow | "capture this prose" / prose feedback | Snapshot prose verbatim into boardkit's bench corpus inbox for the prose-reviewer bench |
 | `design-system` | design | brand colors, design tokens, visual identity, theme | Three-pass token authoring (philosophy, tokens, critique) into a harness-neutral store; anti-slop calibration |
-| `web-artifact` | design | infographic, flow chart, shareable visual page | Self-contained HTML artifacts published to GitHub Pages or Netlify, with config registry and refresh deltas |
 
 Two more plugins ship LSP configs rather than skills: `vale-lsp` (Vale prose diagnostics) and `haskell-lsp` (Haskell Language Server).
+
+`web-artifact` was retired on 2026-12-01 and moved to
+[`_archive/web-artifact/`](_archive/web-artifact/RETIRED.md). It is no longer
+installed or supported; existing published artifacts are unchanged.
 
 ## How Skills Chain
 
@@ -198,7 +201,7 @@ agent-skills/
 │   ├── rust/                    # rust-design, rust-async, rust-quality, rust-review, rust-modules
 │   ├── docs/                    # docs-bustest, adr-review, prose-lint, humanizer, mermaid
 │   ├── workflow/                # plan-discipline, gate-probes, skill-retro, git-commit, rebase-hygiene, rust-repo-doctor, opencode-cli, codex-cli, collaborating-with-antigravity, process-feedback
-│   ├── design/                  # design-system, web-artifact
+│   ├── design/                  # design-system
 │   ├── vale-lsp/                # Vale LSP config (no skills)
 │   └── haskell-lsp/             # Haskell LSP config (no skills)
 ├── .claude-plugin/

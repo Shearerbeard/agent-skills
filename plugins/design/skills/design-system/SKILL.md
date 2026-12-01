@@ -6,8 +6,8 @@ description: >-
   and pages then consume - or when asked for brand colors, design tokens, a
   theme, or a visual identity for a project or team. Produces a small token
   store (philosophy, tokens.json, tokens.css) under
-  ~/.local/share/design-system/ that the web-artifact skill and any other
-  generator can consume. Also use when reviewing a design for AI-default
+   ~/.local/share/design-system/ that artifact and page generators can
+   consume. Also use when reviewing a design for AI-default
   slop: the cream-plus-serif-plus-terracotta look, the
   near-black-plus-acid-accent look, purple gradients, excessive centered
   layouts, uniform rounded corners, Inter by default.
@@ -20,8 +20,7 @@ license: MIT
 Author a small, persistent token system that every visual artifact in a project
 draws from, so a run of infographics, flow charts, and pages reads as one
 product instead of a pile of one-offs. The output is three files in a
-harness-neutral store, not a website: other skills (starting with
-`web-artifact`) do the rendering.
+harness-neutral store, not a website: artifact generators do the rendering.
 
 Work model-agnostically. The process below is a thinking discipline, not a
 toolchain; it runs the same under Claude Code, OpenCode, and Kimi.
@@ -91,8 +90,8 @@ The brief's own words always win, including when they ask for one of these.
 
 ## tokens.json shape
 
-Keep it flat and role-named; this exact shape is what `web-artifact`
-consumes. Every color role must appear in both light and dark:
+Keep it flat and role-named so generators can consume it consistently.
+Every color role must appear in both light and dark:
 
     {
       "name": "harbor-log",
@@ -148,12 +147,12 @@ with any template. Colors go in both schemes; type, weight, and space
 variables are scheme-independent, so declare them once.
 
 The signature token is guidance for the artifact author, not a CSS value:
-`web-artifact` reads tokens.json (or philosophy.md) for it and expresses it
+The artifact author reads tokens.json (or philosophy.md) for it and expresses it
 by hand in the page - the CSS carries only what custom properties can carry.
 
 ## Consuming and reviewing
 
-- When `web-artifact` (or any generator) builds a page, it reads the named
+- When an artifact generator builds a page, it reads the named
   system, inlines tokens.css, and maps the template's variables onto these
   roles. If no system is named, the generator asks which to use or offers to
   run this skill first.
