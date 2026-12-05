@@ -76,7 +76,12 @@ model a new type surface from this skill alone.
 
 ## After adding an enum variant
 
-Run `cargo build --workspace` immediately. Fix ALL non-exhaustive match errors before any other change. Don't fix them one at a time across build cycles.
+Run `cargo check --workspace --all-targets` immediately. Fix ALL non-exhaustive
+match errors before any other change. Don't fix them one at a time across
+check cycles. Use `cargo build` when the task needs linking, a runnable binary
+or artifact, or reproduction of a codegen or linker failure. This choice does
+not replace required clippy, test or format checks. Honor repository-pinned
+toolchains, including nightly rustfmt.
 
 ## Clippy baseline
 
