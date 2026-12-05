@@ -18,6 +18,7 @@ Model-invoked skills for Claude Code, OpenCode, Codex, Pi, and Kimi Code. Regist
 | `adr-review` | docs | writing / reviewing an ADR | MADR rubric + premise-freshness; chains prose-lint then humanizer |
 | `prose-lint` | docs | Vale / prose lint | Deterministic AI-tell checks for docs and emitted prose |
 | `humanizer` | docs | publishable prose | Remove AI writing patterns from user-facing text |
+| `code-comments` | docs | writing/reviewing code comments/doc comments | Single language-neutral comment policy; why not what, consumer contract exceptions |
 | `mermaid` | docs | `.mmd` files / diagrams | Render and open Mermaid diagrams |
 | `plan-discipline` | workflow | planning / design / scope | Verification-first, scope interview, blast radius |
 | `gate-probes` | workflow | commit / review / PR | 7 universal quality probes + surgical discipline |

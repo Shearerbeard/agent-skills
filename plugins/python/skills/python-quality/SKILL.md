@@ -62,12 +62,4 @@ Zero hits = speculative guard. Remove it.
 
 ## Comments
 
-**Why, not what.** Inline comments earn their place by explaining "why" when it is not apparent at face value. Light "what" is tolerated only at docstring level — docstrings own the "what"; inline comments don't.
-
-**No drift hazards.** Never describe behavior owned by other code — the comment goes stale when that code changes.
-
-**Never restate the code.** No comments repeating a type, a signature, or the next line.
-
-**No change narration.** Issue references, screenshots, "previously"/"now" comparisons — that history belongs in the commit, never the source.
-
-**No repetition.** Never repeat the same comment in multiple places.
+When adding or reviewing permanent comments, load `code-comments` with the `skill` tool.

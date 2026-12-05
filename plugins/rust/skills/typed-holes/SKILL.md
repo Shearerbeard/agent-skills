@@ -213,6 +213,16 @@ of two routes.
   fill unit re-runs it and accounts for every line that changed, so no
   hole outlives the card that owned it.
 
+### Hole annotations
+
+Put handoff instructions in the assignment brief, not in hole comments.
+On fill, remove the assigned hole's marker (including any older-toolchain
+fallback and tracking comment) and explicitly temporary notes attached to
+that hole; leave other holes and durable value, unit, and published-contract
+documentation intact. Temporary hole notes and lint reasons are exempt from
+permanent-prose polish. When adding or reviewing permanent comments, load
+`code-comments` with the `skill` tool.
+
 ### The type-to-business-rule map
 
 Every public type in the skeleton maps to **one** business rule, with the
@@ -471,8 +481,13 @@ the assignment, together with the shared API conventions.
 > 1. Fill only the bodies named here: <list>. Do not change signatures,
 >    derives, types, or API workflows. Return a needed API change to the
 >    coordinator rather than working around it.
-> 2. Remove each filled function's obsolete #[expect] marker by hand;
->    sweep its assigned module-level lint markers as the surface goes live.
+> 2. Remove each filled function's `#[expect]` marker by hand, including
+>    older-toolchain fallback and tracking comment; sweep its assigned
+>    module-level lint markers as the surface goes live. Remove explicitly
+>    temporary notes attached to that hole. Preserve other holes and durable
+>    value, unit, and published-contract documentation. Handoff goes in this
+>    brief, not a new hole annotation; temporary notes and lint reasons are
+>    exempt from permanent-prose polish.
 > 3. Preserve supplied tests, fixtures, expectations, and snapshots. A
 >    suspected oracle defect returns to the coordinator for test-owner
 >    disposition; do not change the test to fit the implementation.

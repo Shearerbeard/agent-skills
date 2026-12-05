@@ -35,7 +35,7 @@ Run these probes against every function in the diff:
 
 7. **Dead guards?** — Any `is_dir()`, `exists()`, or name-exclusion guard that protects against a condition with zero real instances in the data?
 
-8. **Comment noise?** — Any comment that restates an identifier, type, or the next line, narrates a change ("previously", "now uses"), or describes behavior owned by other code?
+8. **Comment policy?** — Check added or touched permanent comments against the policy loaded by `python-quality`.
 
 ## Toolchain Check
 

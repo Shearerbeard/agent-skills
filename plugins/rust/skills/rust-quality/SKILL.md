@@ -53,19 +53,7 @@ Reference patterns by name; do not re-explain them. For reviews, use `rust-revie
 
 ## Comments
 
-Comments earn their place by explaining "why" when it is not apparent at face
-value; very light "what" is tolerable at struct or function level. Never
-"how" — the code is the single source of truth for what and how.
-
-- Never restate the type system or the signature ("This is a u32").
-- No narration ("// Return the calculated delay"), no meta-development stubs
-  ("// Validate skill sources"), no reintroductions ("/// Skills
-  configuration - supports directory-based skill discovery").
-- Drift hazards: never describe behavior owned by other code or name specific
-  crates/libraries in a comment — both go stale when the implementation changes.
-- No development-context references — issues, screenshots, "previous behavior"
-  / "new behavior". Change narration belongs in the commit or PR, never source.
-- Never repeat a comment in multiple places or defend the code just written.
+When adding or reviewing permanent comments, load `code-comments` with the `skill` tool.
 
 ## Type Modeling
 
