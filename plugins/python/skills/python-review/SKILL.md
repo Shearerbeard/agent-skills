@@ -11,11 +11,19 @@ license: MIT
 
 # Python Review Gates
 
-Review checklist applied after Python work is complete. Rules are defined in `/python-quality` — this skill applies them as gate probes.
+Review checklist applied after Python work is complete.
 
-Before applying probes, load `python-quality` — it contains the fail-loud, no-speculative-fallback, and consolidation rules you must check against. Without it loaded, you will miss silent degradation and duplicated traversals that training data alone won't flag. If `gate-probes` has not already run for this diff, run it first for universal checks. Then apply these Python-specific probes.
+If universal checks have not run for this diff, call the skill tool with
+`gate-probes` for those checks, then resume this review without routing back
+into it. Before applying Python probes, call the skill tool with `python-quality`
+for the underlying rules unless already loaded in this task.
 
-If the diff changes public docs, public API docstrings, README content, release notes, or PR prose, invoke `prose-lint` on changed prose only. For docstrings or public comments, pass the changed text via stdin. Use `humanizer` only for prose that will be checked in, published, or sent on the user's behalf.
+If the diff changes public docs, public API docstrings, README content, release
+notes, or PR prose, call the skill tool with `prose-lint` for changed prose only.
+For docstrings or public comments, pass the changed text via stdin. If the skill
+or its checks are unavailable, report the unfinished check to the parent.
+Read-only reviewers hand edits and publishable prose rewriting to the parent;
+an authorized writer calls the skill tool with `humanizer` for that rewriting.
 
 ## Python Gate Checklist
 

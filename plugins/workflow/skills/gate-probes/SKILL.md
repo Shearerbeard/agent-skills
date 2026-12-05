@@ -16,14 +16,18 @@ license: MIT
 
 Run at every commit boundary, review gate, or plan review. Language-specific skills add their own probes after these.
 
-After the universal probes, route to the next applicable skill without repeating work already done for this diff:
-- Python diffs (`.py`, `pyproject.toml`, `uv`, `ruff`, `pytest`, `click`): run `python-review`
-- Rust diffs (`.rs`, `Cargo.toml`, `clippy`): run `rust-review`
-- Rust module layout changes: run `rust-modules`
-- ADR / decision-record changes (`docs/adr/`, `DECISIONS.md`): run `adr-review`
-- Checked-in docs changes: run `docs-bustest`
-- User-facing prose without a docs structure review need: run `prose-lint`; then run `humanizer` if the prose will be checked in, published, or sent on the user's behalf
-- Writing the commit message itself: run `git-commit`
+After the universal probes, call the skill tool with the applicable ID below.
+Reuse checks already completed for this diff. If called from a review already
+in progress, return to it after the universal probes; do not call that review
+again. Hand unavailable actions back to the parent rather than bypassing permissions.
+
+- Python diffs (`.py`, `pyproject.toml`, `uv`, `ruff`, `pytest`, `click`): `python-review`
+- Rust diffs (`.rs`, `Cargo.toml`, `clippy`): `rust-review`
+- Rust module layout changes: `rust-modules`
+- ADR / decision-record changes (`docs/adr/`, `DECISIONS.md`): `adr-review`
+- Checked-in docs changes: `docs-bustest`
+- User-facing prose without a docs structure review need: `prose-lint`; then call the skill tool with `humanizer` if the prose will be checked in, published, or sent on the user's behalf
+- Writing the commit message itself: `git-commit`
 
 ## Quality probes
 

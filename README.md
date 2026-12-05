@@ -83,6 +83,21 @@ Follow these conventions:
 
 Plan mode hooks exist in Claude Code but are buggy: EnterPlanMode hook output is ignored (claude-code#41051), and user-initiated `/plan` doesn't fire hooks (claude-code#15660). Invoke `plan-discipline` manually when its hard blockers matter; plan-mode prompts often make the skill look redundant to the model.
 
+### Calling another skill
+
+At the step that needs another skill, name the condition, tool, and exact skill
+ID: "When adding or reviewing permanent comments, call the `skill` tool with
+`code-comments`." Use the harness's skill-loading tool, one skill per call.
+Reuse instructions and results already in this task's context; a fresh child
+session does not inherit them.
+
+This convention comes from [Matt Pocock's skills invocation guide](https://github.com/mattpocock/skills/blob/f72828b1963140a33111a18bb3c4c64ebac305bc/.agents/invocation.md#dependencies-between-them).
+Pairing metadata and catalog mentions help discovery but do not instruct a call.
+Keep files owned by the loaded skill relative to its base directory. For a
+target-repository contract, name the file and heading in that checkout rather
+than copying the contract. Keep user-only skills manual. For executors without
+a skill tool, the coordinator supplies the applicable instructions inline.
+
 ## Frontmatter Fields
 
 Skills use the [Agent Skills spec](https://agentskills.io/specification) frontmatter: `name`, `description`, `license`, `compatibility`, `metadata`, `allowed-tools`. Two non-spec fields are used deliberately and are **honored by Claude Code but silently ignored by OpenCode**:
@@ -99,7 +114,7 @@ Skills use the [Agent Skills spec](https://agentskills.io/specification) frontma
 ```markdown
 ## Planning
 
-Before non-trivial code work, load `plan-discipline`. It enforces the scope
+Before non-trivial code work, call the skill tool with `plan-discipline` for the scope
 interview, verification framing, blast-radius scan, gate placement, and review
 checkpoints. It is the single source of truth for planning workflow; do not
 duplicate its rules here.

@@ -42,10 +42,8 @@ never flagged and no skill rewrote - do not trawl for specimens.
 ## Where it goes
 
 The corpus inbox lives in the boardkit checkout at
-`bench/prose/corpus-inbox/`, and its README is self-describing: read
-the format section there before writing. One file per sample, named
-`YYYY-MM-DD-short-slug.md`, a short provenance frontmatter block
-(source, date, artifact type, optional note), then the prose verbatim.
+`bench/prose/corpus-inbox/`. Before writing, read that checkout's
+`bench/README.md`, **Entry format**, for the filename and provenance schema.
 Never trim, fix, or reflow the body - the bench needs the raw
 artifact, tells and all. Prose lint does not apply to the sample body
 for the same reason; it applies to the note line only.
