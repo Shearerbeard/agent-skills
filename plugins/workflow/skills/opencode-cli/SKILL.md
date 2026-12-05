@@ -8,9 +8,7 @@ description: |
   opencode reviewer such as the glm or kimi reviewer. Contains the staging
   recipe, model selection from config, the --agent trap, permission and
   deadline handling, and the validity rule for a delegated review. Code
-  only; for plan, prose, spec, architecture, product, or marketing review
-  use the `collaborating-with-antigravity` skill instead. Never for a
-  session already running inside OpenCode, which dispatches its
+  only. Never for a session already running inside OpenCode, which dispatches its
   subagents in-session instead.
 compatibility: claude-code opencode
 license: MIT
@@ -53,9 +51,7 @@ cd /tmp && timeout 120 opencode run -m <provider>/<model> "Reply with: OK"
 through the opencode CLI. Work outside that class is not this skill's to
 place. Hand it back to the delegating-work router when a board process
 installs one; with no router present, follow the repo's review-tooling
-document. Plan reviews, prose, specs, architecture, product, and
-marketing review land in `collaborating-with-antigravity`, but naming
-that destination is not the same as picking the lane.
+document.
 
 Within code, which reviews go to the opencode pinned reviewers and
 which to the codex CLI (`codex-cli`) is the repo review-tooling

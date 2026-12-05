@@ -42,10 +42,7 @@ review-tooling document binds to codex.
 Work that belongs to another transport is not this skill's to place.
 Hand it back to the delegating-work router when a board process installs
 one; with no router present, follow the repo's review-tooling document.
-Code writing and code review through OpenCode live in `opencode-cli`;
-plan, prose, spec, architecture, product, and marketing review live in
-`collaborating-with-antigravity`. Naming those destinations is not the
-same as picking between them.
+Code writing and code review through OpenCode live in `opencode-cli`.
 
 ## Invocation
 
