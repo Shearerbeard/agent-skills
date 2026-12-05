@@ -27,7 +27,6 @@ Model-invoked skills for Claude Code, OpenCode, Codex, Pi, and Kimi Code. Regist
 | `rust-repo-doctor` | workflow | explicit invocation only | Audit Rust repos, gates, boards, skill installs, wiki docks, and local overrides across a machine |
 | `opencode-cli` | workflow | delegating code work / review to OpenCode | CLI-only delegation: staging recipe, model pins from config, `--agent` trap, deadlines, validity rule |
 | `codex-cli` | workflow | "codex review" / second opinion / adversarial review | Un-gated codex delegation: sandboxed invocation, caller-owned deadline, prompt contract, validity rule, no model pins |
-| `collaborating-with-antigravity` | workflow | delegating plan / prose / spec / architecture review to agy | Budget-gated Antigravity delegation: ordered spend-and-doctor preflight, MCP or bridge transport, long-job supervision, the mode table |
 | `process-feedback` | workflow | upstream toolkit friction | Record a process finding locally and file it as a GitHub issue on the upstream repo |
 | `prose-corpus` | workflow | "capture this prose" / prose feedback | Snapshot prose verbatim into boardkit's bench corpus inbox for the prose-reviewer bench |
 | `design-system` | design | brand colors, design tokens, visual identity, theme | Three-pass token authoring (philosophy, tokens, critique) into a harness-neutral store; anti-slop calibration |
@@ -197,7 +196,7 @@ agent-skills/
 │   ├── python/                  # python-quality, python-review
 │   ├── rust/                    # rust-design, rust-async, rust-quality, rust-review, rust-modules
 │   ├── docs/                    # docs-bustest, adr-review, prose-lint, humanizer, mermaid
-│   ├── workflow/                # plan-discipline, gate-probes, skill-retro, git-commit, rebase-hygiene, rust-repo-doctor, opencode-cli, codex-cli, collaborating-with-antigravity, process-feedback
+│   ├── workflow/                # plan-discipline, gate-probes, skill-retro, git-commit, rebase-hygiene, rust-repo-doctor, opencode-cli, codex-cli, process-feedback
 │   ├── design/                  # design-system, web-artifact
 │   ├── vale-lsp/                # Vale LSP config (no skills)
 │   └── haskell-lsp/             # Haskell LSP config (no skills)
