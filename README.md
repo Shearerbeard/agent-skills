@@ -21,6 +21,7 @@ Model-invoked skills for Claude Code, OpenCode, Codex, Pi, and Kimi Code. Regist
 | `code-comments` | docs | writing/reviewing code comments/doc comments | Single language-neutral comment policy; why not what, consumer contract exceptions |
 | `mermaid` | docs | `.mmd` files / diagrams | Render and open Mermaid diagrams |
 | `plan-discipline` | workflow | planning / design / scope | Verification-first, scope interview, blast radius |
+| `code-walkthrough` | workflow | "walk me through this code" | Open the relevant source and follow the user's questions through a working example |
 | `gate-probes` | workflow | commit / review / PR | 7 universal quality probes + surgical discipline |
 | `skill-retro` | workflow | "retro my skills" | Audit how skills triggered and performed in a session; files retros under `feedback/` |
 | `git-commit` | workflow | committing / commit messages | Conventional commit format, prose quality chain, mandatory user review |
