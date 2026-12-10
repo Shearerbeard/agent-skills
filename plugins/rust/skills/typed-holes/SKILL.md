@@ -241,10 +241,12 @@ One fresh Rust reviewer checks the compiled skeleton commit against the
 approved spec. The same reviewer covers both question sets below. The
 coordinator records dispositions and routes repairs before tests or fills.
 The card or DAG may include a user gate for types and invariants.
-At every U(types) gate, offer to walk the user through the proposed types
-and their invariants before asking for approval. If they accept, call the
-skill tool with `code-walkthrough`. If they decline, continue the review.
-Declining the walkthrough does not approve the types.
+At every U(types) gate, end the handoff by asking, "Would you like to walk
+through the proposed types and their invariants?" Wait for the answer.
+A yes to that question starts the walkthrough: call the skill tool with
+`code-walkthrough`. A no skips it. Ask for type approval in a separate
+turn, after the user declines or the walkthrough ends. The gate stays
+open until the user explicitly approves the types.
 
 Invalid-states questions:
 
