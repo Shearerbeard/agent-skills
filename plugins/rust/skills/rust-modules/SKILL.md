@@ -54,6 +54,12 @@ Module already provides namespace context. Don't repeat it:
 
 ## When to split
 
+Trace a caller across the proposed boundary. Does it have to interpret
+an internal representation or call back to recover information the
+module already knew? Return the fact the caller needs. Check production
+and test users before removing an interface. Keep a boundary that lets
+both exercise the same behavior without exposing internals.
+
 - A file exceeds ~400 lines AND contains distinct domains
 - You need a privacy boundary (internal helpers hidden from the rest of the crate)
 - Do NOT split just for size — a cohesive 500-line module beats three fragmented ones

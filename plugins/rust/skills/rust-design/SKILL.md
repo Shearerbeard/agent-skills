@@ -38,9 +38,21 @@ golden frames that track what the compiler cannot see.
 
 ## ADT-First Design
 
-Make illegal states unrepresentable. Every `Option<T>` field and boolean
-flag is a potential illegal-state leak. Replace with enum variants or
-separate types.
+State the rule before choosing a representation. Can the fields vary
+independently? Keep independent choices independent. For coupled fields,
+construct a forbidden combination and name the operation that could
+produce it. Distinguish an impossible combination from a valid value
+that happens to be empty.
+
+At a design checkpoint, sketch a caller creating the value and a second
+caller changing it. Who has to remember the rule? Try removing a stored
+fact or deriving it from its owner. Group data that only exists together.
+Use variants when different cases need different data. Keep construction
+private if callers could still break the rule.
+
+Try the same calls again. Which check or cleanup step disappeared?
+If the caller still needs the same instructions, reconsider the design
+before writing bodies.
 
 ```rust
 // BAD: optional fields that only make sense in specific states

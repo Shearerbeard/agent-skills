@@ -250,6 +250,10 @@ open until the user explicitly approves the types.
 
 Invalid-states questions:
 
+- Sketch a caller creating a value and another changing it. Which rule
+  must both remember? Show a call the signatures permit that breaks it.
+  Can the owner enforce the rule once? Name the caller obligations that
+  disappear and check that independent choices remain possible.
 - Which invalid states can these types still represent? Try to construct
   a well-typed, meaningless value. Cross-field combinations count.
 - Does any type encode a state production cannot reach? An always-`Some`

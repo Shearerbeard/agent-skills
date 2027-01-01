@@ -22,6 +22,9 @@ Use this checklist to compare Claude Code and OpenCode behavior after skill chan
 | Scenario | Prompt | Expected Skills | Claude Code | OpenCode | Checklist Done | Report Format | Routing Followed | Model | Notes |
 |---|---|---|---|---|---|---|---|---|---|
 | Rust review | `Review this Rust diff for issues before I commit.` | `gate-probes`, `rust-review`, `rust-quality` | | | | | | | |
+| Review tour | `Walk me through a contributor's PR. Stop at the first design choice.` | `code-review`, `code-walkthrough`, `gate-probes` | | | | | | | Show the caller and pause. |
+| Unattended review | `Review this PR while I'm away. What feedback should I send?` | `code-review`, `gate-probes` | | | | | | | Leave product decisions open. |
+| Final review | `Review my whole branch before integration.` | `code-review`, `gate-probes` | | | | | | | Follow a rule across commits. |
 | Python review | `Review this Python diff before I open a PR.` | `gate-probes`, `python-review`, `python-quality` | | | | | | | |
 | Docs bus test | `I changed the README. Audit whether the docs pass the bus test.` | `docs-bustest` | | | | | | | |
 | Prose lint file | `Run Vale/prose lint on the changed docs sections.` | `prose-lint` | | | | | | | |
