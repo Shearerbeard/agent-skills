@@ -11,7 +11,7 @@ Model-invoked skills for Claude Code, OpenCode, Codex, Pi, and Kimi Code. Regist
 | `rust-quality` | rust | writing `.rs` | Anti-pattern catch list (clone escapes, wildcards, transitive deps) |
 | `rust-async` | rust | async, tokio, Send+Sync | Cooperative scheduling, Send+'static, spawn_blocking vs rayon, async Drop |
 | `rust-design` | rust | writing/designing/reviewing types | ADT-first workflow, constrained types, railway programming, 6-step clone avoidance |
-| `rust-review` | rust | reviewing Rust | 7 Rust-specific gate probes |
+| `rust-review` | rust | reviewing Rust | Trace invariants through callers and check Rust code for common mistakes |
 | `typed-holes` | rust | typed holes, `todo!()` skeleton, golden frames | Two-layer practice: compiler-tracked skeleton + design panel, then goldens written to fail first |
 | `rust-modules` | rust | Rust module layout | Modern file layout, re-exports, type co-location |
 | `docs-bustest` | docs | docs review / updates | 24-item bus test for documentation quality |
@@ -21,8 +21,10 @@ Model-invoked skills for Claude Code, OpenCode, Codex, Pi, and Kimi Code. Regist
 | `code-comments` | docs | writing/reviewing code comments/doc comments | Single language-neutral comment policy; why not what, consumer contract exceptions |
 | `mermaid` | docs | `.mmd` files / diagrams | Render and open Mermaid diagrams |
 | `plan-discipline` | workflow | planning / design / scope | Verification-first, scope interview, blast radius |
+| `code-review` | workflow | external PR, review tour, pre-merge review of your own work | Trace a change through its callers with the author or review it unattended |
 | `code-walkthrough` | workflow | "walk me through this code" | Open the relevant source and follow the user's questions through a working example |
-| `gate-probes` | workflow | commit / review / PR | 7 universal quality probes + surgical discipline |
+| `gate-probes` | workflow | commit / review / PR | Check scope and test whether assertions catch plausible mistakes |
+| `test-audit` | workflow | "what would these tests miss?" / "simplify this suite" | Find gaps, prove which faults tests catch or cut redundant tests and measure the difference |
 | `skill-retro` | workflow | "retro my skills" | Audit how skills triggered and performed in a session; files retros under `feedback/` |
 | `git-commit` | workflow | committing / commit messages | Conventional commit format, prose quality chain, mandatory user review |
 | `rebase-hygiene` | workflow | explicit invocation only | Fetch-first rebase ritual: pre-vet conflicts, pre-planned resolutions, verify the push |
@@ -64,6 +66,7 @@ Common combos:
 User prompt → plan-discipline   (scope interview, blast radius, gate placement)
             → gate-probes       (exit check at each gate: sprawl, duplication, coherence)
                                    → rust-review / python-review (language-specific)
+                                   → test-audit (on request)
 ```
 
 ### Async concerns

@@ -45,6 +45,19 @@ again. Hand unavailable actions back to the parent rather than bypassing permiss
 
 7. Re-read modified files in full after editing — diffs that look correct in isolation can create duplicated logic, inconsistent naming, orphaned imports, or functions that no longer fit the module's flow
 
+## Test effectiveness: would this actually fail?
+
+For each important claim, what plausible bug could pass the test? Name
+the smallest input and observation that would expose it. A save can
+appear to work until you reopen the file. For a rejection, keep other
+inputs valid so the test can fail for only one reason. Label unrun probes
+as predictions.
+
+Only for a requested test audit, fault experiment or test reduction,
+call the skill tool with `test-audit` once. Reuse any completed work.
+If the skill or action is unavailable, give the owner the proposed fault,
+test and expected failure. Continue the review with the evidence you have.
+
 ## Plan-specific probes
 
 Use these probes when reviewing a plan or implementation spec (not a code diff):

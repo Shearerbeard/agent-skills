@@ -23,6 +23,26 @@ are unavailable, report the unfinished check to the parent.
 Read-only reviewers hand edits and publishable prose rewriting to the parent;
 an authorized writer calls the skill tool with `humanizer` for that rewriting.
 
+## Trace an invariant through its callers
+
+For changes to state or ownership, load `rust-design` if needed. Start
+with a rule the caller relies on. Try to break it with a legal sequence
+of calls. Separate a reachable bug from a type that merely permits misuse.
+
+Follow the rule from construction through updates and recovery. Check
+what survives conversion or replay. Find every place a caller has to
+restore agreement between fields, including test builders. Show where
+two paths disagree or where the same guard keeps turning up.
+
+Compare the smallest repair with the current callers. Name the checks
+and setup it removes and any work it moves elsewhere. Keep distinctions
+that change what a caller can do. Avoid a new type that only renames
+the obligation.
+
+For important tests, apply the `gate-probes` effectiveness check. Give
+a specific wrong implementation the fixture admits and the smallest
+change that would distinguish it. Label unrun probes as predictions.
+
 ## Rust probes
 
 1. **Clone escape?** — Did we `clone()` to satisfy the borrow checker instead of restructuring ownership?

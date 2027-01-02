@@ -38,9 +38,29 @@ golden frames that track what the compiler cannot see.
 
 ## ADT-First Design
 
-Make illegal states unrepresentable. Every `Option<T>` field and boolean
-flag is a potential illegal-state leak. Replace with enum variants or
-separate types.
+Apply Yaron Minsky's [Make illegal states unrepresentable](https://blog.janestreet.com/effective-ml-revisited/#make-illegal-states-unrepresentable)
+to a specific rule. In his ping example the ID and time belong together.
+One optional pair lets the caller omit both and rules out a lone ID.
+Scott Wlaschin's *Domain Modeling Made Functional* starts from the
+workflow. Which domain value does each step need from the last one?
+
+State the rule before choosing a representation. Can the fields vary
+independently? Keep independent choices independent. For coupled fields,
+construct a forbidden combination and name the operation that could
+produce it. Distinguish an impossible combination from a valid value
+that happens to be empty.
+
+At a design checkpoint, sketch a caller creating the value and a second
+caller changing it. Who has to remember the rule? Try removing a stored
+fact or deriving it from its owner. Group data that only exists together.
+Use variants when different cases need different data. Keep construction
+private if callers could break the rule. Check updates and deserialization
+too. A name can become unavailable after validation. The operation
+that claims it must report the conflict.
+
+Try the same calls again. Which check or cleanup step disappeared?
+If the caller still needs the same instructions, reconsider the design
+before writing bodies.
 
 ```rust
 // BAD: optional fields that only make sense in specific states
@@ -49,9 +69,8 @@ struct Connection { state: State, socket: Option<TcpStream>, error: Option<Strin
 enum Connection { Idle, Connected { socket: TcpStream }, Failed { error: String } }
 ```
 
-**State machines as type transitions.** Each state is a separate type.
-Transitions consume one state and return the next. The compiler enforces
-the valid transition graph — no path from Draft to Shipped.
+Use distinct types when the operations available to a caller change
+with the state. Here only a placed order can ship.
 
 ```rust
 struct DraftOrder { items: Vec<Item> }
@@ -60,8 +79,9 @@ impl DraftOrder { fn place(self) -> Result<PlacedOrder, OrderError> }
 impl PlacedOrder { fn ship(self, tracking: TrackingId) -> ShippedOrder }
 ```
 
-**Eliminate boolean flags with separate types.** "Verified" is a state
-transition, not a property.
+Keep a boolean for an independent choice. If an operation requires
+proof of verification, have it accept `VerifiedEmail` so the caller
+can only pass an address that went through verification.
 
 ```rust
 // BAD: caller must remember to check the flag
@@ -107,12 +127,18 @@ never expose them outside `#[cfg(test)]`.
 
 ## Railway-Oriented Programming
 
-`Result<T, E>` is a two-track railway. `?` switches to the failure track.
-Never manually `match` on `Result` just to propagate — re-implementing `?`.
+Use Scott Wlaschin's [railway-oriented programming](https://fsharpforfunandprofit.com/rop/)
+to trace what each step establishes for its caller. Use `map` to transform
+a success and `and_then` when the next step can also fail. Use `?` when
+failure ends this operation. What work would that early return skip?
 
-**Validation pipelines**: compose constrained types with `?`.
+If an export must flush its writer even when a row fails, save the row
+result and flush before handling both results. Use `inspect` or
+`inspect_err` for observations that leave the result unchanged.
 
-**Error composition**: errors compose via `#[from]` on wrapper enums, not matched-and-rewrapped.
+Chain dependent checks with `?`. A form that reports all field errors
+needs to run independent checks before combining the results.
+The example below returns the first error.
 
 ```rust
 // BAD: gauntlet of if-checks
@@ -123,15 +149,15 @@ let email = EmailAddress::try_from(input.email.as_str())?;
 let pass = Password::try_from(input.password.as_str())?;
 ```
 
-**From-based error conversion** at boundaries. `impl From<io::Error> for
-StorageError` — then `?` auto-converts. Don't let low-level errors leak
-into domain signatures. Map at the boundary with `.map_err()`.
+Convert errors at the boundary with `From` (including `#[from]` on
+wrapper variants) or `map_err` when you need local context. Preserve
+outcomes that require different caller actions. A rejected write and
+a write whose outcome is unknown may need different retry decisions.
+Follow the outer caller too: can a guard skip the recovery path?
 
-**Dead-end functions** ride on `.inspect()` / `.inspect_err()` — observe
-without switching tracks.
-
-**Option → Result**: `.ok_or_else(|| Error::NotFound(id))?` joins the
-Option track onto the Result track.
+Use `ok_or_else` when absence is an error. For an optional operation
+that can fail, `option.map(f).transpose()` keeps absence distinct from
+failure.
 
 ## Match Semantics
 
@@ -146,7 +172,7 @@ opt.map(|v| v.parse()).transpose()?.unwrap_or(default)
 ```
 
 - `if let` for single-variant extraction with trivial `else`.
-- Reserve `match` for 3+ variant enums with distinct logic per arm.
+- Use `match` when cases need different actions, even with two variants.
 - Extract match arms >5 lines into named functions.
 - Never `_` wildcard on owned enums — the exhaustiveness check is a feature.
 - Never match on booleans. Use `if`/`else`.
