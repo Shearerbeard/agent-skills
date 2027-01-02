@@ -24,6 +24,7 @@ Model-invoked skills for Claude Code, OpenCode, Codex, Pi, and Kimi Code. Regist
 | `code-review` | workflow | external PR, review tour, pre-merge review of your own work | Trace a change through its callers with the author or review it unattended |
 | `code-walkthrough` | workflow | "walk me through this code" | Open the relevant source and follow the user's questions through a working example |
 | `gate-probes` | workflow | commit / review / PR | Check scope and test whether assertions catch plausible mistakes |
+| `test-audit` | workflow | "what would these tests miss?" / "simplify this suite" | Find gaps, prove which faults tests catch or cut redundant tests and measure the difference |
 | `skill-retro` | workflow | "retro my skills" | Audit how skills triggered and performed in a session; files retros under `feedback/` |
 | `git-commit` | workflow | committing / commit messages | Conventional commit format, prose quality chain, mandatory user review |
 | `rebase-hygiene` | workflow | explicit invocation only | Fetch-first rebase ritual: pre-vet conflicts, pre-planned resolutions, verify the push |
@@ -65,6 +66,7 @@ Common combos:
 User prompt → plan-discipline   (scope interview, blast radius, gate placement)
             → gate-probes       (exit check at each gate: sprawl, duplication, coherence)
                                    → rust-review / python-review (language-specific)
+                                   → test-audit (on request)
 ```
 
 ### Async concerns

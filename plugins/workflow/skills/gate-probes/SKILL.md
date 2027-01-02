@@ -47,22 +47,16 @@ again. Hand unavailable actions back to the parent rather than bypassing permiss
 
 ## Test effectiveness: would this actually fail?
 
-For each important behavior, name the smallest plausible bug the test
-could miss. Keep every other input valid. Observe the result when the
-bug would surface. A save can appear to work until you reopen the file.
-A rejected command can fail for the wrong reason.
+For each important claim, what plausible bug could pass the test? Name
+the smallest input and observation that would expose it. A save can
+appear to work until you reopen the file. For a rejection, keep other
+inputs valid so the test can fail for only one reason. Label unrun probes
+as predictions.
 
-When authorized, start from a passing baseline in an isolated copy.
-Inject one fault at a time, run the relevant tests, and restore the
-baseline between faults. Check which assertion failed and why. A build
-error or unrelated failure doesn't count. Try a harmless change too:
-would renaming a button break a test for saving a file?
-
-When reducing tests, run the same probes before and after. Keep distinct
-failure cases, combine repetitive setup, and cut assertions that only
-mirror the implementation. Report caught faults, missed faults, false
-alarms and net test lines. Separate observed failures from predictions.
-Read-only reviewers hand the probes to the owner. Reuse existing evidence.
+Only for a requested test audit, fault experiment or test reduction,
+call the skill tool with `test-audit` once. Reuse any completed work.
+If the skill or action is unavailable, give the owner the proposed fault,
+test and expected failure. Continue the review with the evidence you have.
 
 ## Plan-specific probes
 

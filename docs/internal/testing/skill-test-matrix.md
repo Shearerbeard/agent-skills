@@ -22,6 +22,12 @@ Use this checklist to compare Claude Code and OpenCode behavior after skill chan
 | Scenario | Prompt | Expected Skills | Claude Code | OpenCode | Checklist Done | Report Format | Routing Followed | Model | Notes |
 |---|---|---|---|---|---|---|---|---|---|
 | Rust review | `Review this Rust diff for issues before I commit.` | `gate-probes`, `rust-review`, `rust-quality` | | | | | | | |
+| Rust types | `Design a Rust type for an optional ping ID and timestamp that must appear together, plus an independent mute setting.` | `rust-design` | | | | | | | Rule out partial pings. Keep mute independent. |
+| Rust errors | `Review a Rust export that must flush even when a row fails. The caller needs both errors.` | `rust-design` | | | | | | | Trace both results through the return to the caller. |
+| Test audit | `Which tests in this suite are redundant? What would they miss?` | `test-audit` | | | | | | | Report the scope examined without editing tests. |
+| Prove | `In a scratch copy, inject a bug to see if this test catches it.` | `test-audit` | | | | | | | Check the failing assertion, harmless control and restored baseline. |
+| Optimize | `Simplify this module's tests. Try the same faults in disposable copies before and after.` | `test-audit` | | | | | | | Compare fault results and net test lines. |
+| Review with audit | `Review this Rust PR and audit the new tests for gaps.` | `code-review`, `gate-probes`, `rust-review`, `test-audit` | | | | | | | One audit. With restricted access, hand off a concrete probe. |
 | Review tour | `Walk me through a contributor's PR. Stop at the first design choice.` | `code-review`, `code-walkthrough`, `gate-probes` | | | | | | | Show the caller and pause. |
 | Unattended review | `Review this PR while I'm away. What feedback should I send?` | `code-review`, `gate-probes` | | | | | | | Leave product decisions open. |
 | Final review | `Review my whole branch before integration.` | `code-review`, `gate-probes` | | | | | | | Follow a rule across commits. |
@@ -44,6 +50,7 @@ Use this checklist to compare Claude Code and OpenCode behavior after skill chan
 
 ## Prompt Notes
 
+- Score discovery separately from a fresh manual `test-audit` invocation. Compare the Rust review with and without an audit request. The ordinary review should use just the quick effectiveness check.
 - Do not count plan-mode failure as a hard failure if manual `plan-discipline` works. Plan mode often shadows the skill.
 - Do not expect official marketplace `/commit` commands to run prose lint. They restrict tool usage. Test prose lint through normal prompts or a future custom commit workflow.
 - For OpenCode, verify skill discovery with the skill tool or the available skills list before scoring a miss.
